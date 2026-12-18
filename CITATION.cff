@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Can GDP Growth Predict Future Social Development? Replication package"
+authors:
+  - family-names: Manasova
+    given-names: Gulum Manasovna
+    affiliation: Ala-Too International University
+  - family-names: Mekuria
+    given-names: Remudin Reshid
+    affiliation: Ala-Too International University
+version: "1.1.0"
+date-released: "2026-12-19"
+repository-code: "https://github.com/GulumManasova/GDP-growth-"
