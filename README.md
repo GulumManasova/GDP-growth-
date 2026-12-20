@@ -1,7 +1,7 @@
 # Can GDP Growth Predict Future Social Development?
 
-Replication package for the article by **Gulum Manasovna Manasova** and **Remudin Reshid Mekuria**
-(Ala-Too International University, Bishkek), submitted to *Economies* (MDPI). Revised version R1, December 2026.
+Replication package for the article by **Gulum Manasovna Manasova**, **Remudin Reshid Mekuria** and **Hussein Chebsi**
+(Ala-Too International University, Bishkek), submitted to *Economies* (MDPI). Revised version R2, December 2026.
 
 The study uses World Bank data for 155 countries over 1991–2024. It tests whether GDP growth predicts the change
 over the next three years in ten education, health and labour-market indicators, whether this differs across
@@ -17,10 +17,11 @@ code/      gdp_social_analysis.py   main analysis: Tables 1-4, 8, Figures 1-3
            robustness_revision.py   robustness checks requested in review (wild bootstrap, separate
                                     regressions, no current level, 2000-2024, gross <= 100%, COVID, ...)
            gradient_summary.py      income-gradient summary across specifications (Tables 6-7)
-           make_supplement.py       builds paper/supplement_tables.tex (Tables S1-S12)
-output/    results.xlsx, revision_results.xlsx, gradient_summary.xlsx, fig1-fig3 (.png, .jpg)
+           nickell_check.py         half-panel jackknife check of the Nickell bias (Table S13)
+           make_supplement.py       builds paper/supplement_tables.tex (Tables S1-S13)
+output/    results.xlsx, revision_results.xlsx, gradient_summary.xlsx, nickell_check.xlsx, fig1-fig3 (.png, .jpg)
 paper/     economies_manuscript.tex/.pdf (MDPI template), supplementary_materials.tex/.pdf, figures/
-docs/      Literature_Matrix_R1 (.md/.pdf), Response_to_comments_R1 (.md/.pdf)
+docs/      Literature_Matrix_R1 (.md/.pdf), Response_to_comments_R1 and _R2 (.md/.pdf)
 ```
 
 ## How to run
@@ -32,10 +33,11 @@ pip install -r requirements.txt
 python code/gdp_social_analysis.py      # ~2 min
 python code/robustness_revision.py      # ~10 min (bootstrap replications)
 python code/gradient_summary.py         # ~1 min
+python code/nickell_check.py            # ~10 min (199 bootstrap replications)
 python code/make_supplement.py          # writes paper/supplement_tables.tex
 ```
 
-Run all commands from the repository root. Random seeds are fixed (42), so results are reproducible.
+Run all commands from the repository root. Random seeds are fixed (42; 20261221 for the jackknife bootstrap), so results are reproducible.
 To compile the paper, upload the `paper/` folder to Overleaf (main file `economies_manuscript.tex`).
 
 ## Data
@@ -62,7 +64,7 @@ Bank classification in 2000. Main preprocessing choices:
 
 ## Citation
 
-Manasova, G.M.; Mekuria, R.R. Can GDP Growth Predict Future Social Development? Submitted to *Economies*, 2026.
+Manasova, G.M.; Mekuria, R.R.; Chebsi, H. Can GDP Growth Predict Future Social Development? Submitted to *Economies*, 2026.
 Archived at Zenodo: [https://doi.org/10.5281/zenodo.25399938](https://doi.org/10.5281/zenodo.25399938) (release v1.1.0).
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25399938.svg)](https://doi.org/10.5281/zenodo.25399938)

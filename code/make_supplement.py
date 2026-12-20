@@ -83,7 +83,7 @@ for _, r in t.iterrows():
                  f"${r['Difference High-Low']:.3f}{st(r['Difference p'])}$ & {r['Ratio High/Low']:.1f} & [{r['Bootstrap 95% CI lo']:.1f}; {r['Bootstrap 95% CI hi']:.1f}] \\\\")
 out.append(table("High- versus low-income coefficients for unemployment: difference and ratio",
                  "tab:S5", "lcccccc", "Indicator & Level incl. & High & Low & High $-$ Low & Ratio & 95\\% CI of ratio \\\\", lines,
-                 "Coefficients from Eq.~(1) with and without the current level. The difference is tested with the clustered covariance matrix. The confidence interval of the ratio is a percentile interval from 999 country (pairs) bootstrap replications; because the low-income coefficient is close to zero, the ratio is not informative and the difference is reported in the main text. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$."))
+                 "Coefficients from Eq.~(1) with and without the current level. The difference is tested with the clustered covariance matrix. The confidence interval of the ratio is a percentile interval from 999 country (pairs) bootstrap replications; because the low-income coefficient is close to zero, the ratio is not informative and the difference is reported in the main text. Differences and ratios are computed from unrounded coefficients, so they can differ slightly from values computed from the rounded coefficients shown. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$."))
 
 # S6 wild bootstrap (C9)
 t = V["R4_wild_bootstrap"]
@@ -105,19 +105,27 @@ out.append(coef_table(V["R6_gross_le100_full"], "Education outcomes: Eq.~(1) res
                       "Share of education-sample observations above 100\\%: primary " +
                       f"{100*V['R6_share_above100'].iloc[0,1]:.0f}\\%, secondary {100*V['R6_share_above100'].iloc[1,1]:.0f}\\%, tertiary {100*V['R6_share_above100'].iloc[2,1]:.0f}\\%. " + STAR))
 
-# S10 forecast RMSE by case (C17, C10)
+# S10 forecast RMSE by case (C17, C10; R2: raw DM p, DM sign, best model on test set)
 f = V["R10_forecast_by_case_rmse"]
+am = R["6_forecast_all_models"]
+am = am[am["Features"] == "own+GDP"]
+best_test = am.loc[am.groupby(["Indicator", "h"], sort=False)["Test RMSE"].idxmin()].set_index(["Indicator", "h"])["Model"]
+short = lambda m: m.replace("NeuralNet(MLP)", "MLP").replace("RandomForest", "RF").replace("GradBoost", "GB")
 lines = []
 for s_name, d in f.groupby("Sample", sort=False):
-    lines.append(f"\\multicolumn{{9}}{{l}}{{\\emph{{Test sample: {s_name}}}}} \\\\")
+    full = s_name.startswith("all")
+    lines.append(f"\\multicolumn{{12}}{{l}}{{\\emph{{Test sample: {s_name}}}}} \\\\")
     for _, r in d.iterrows():
-        lines.append(f"{r['Indicator']} & {r['h']} & {r['Best model (validation)'].replace('NeuralNet(MLP)', 'MLP')} & {r['RMSE model']:.3f} & {r['RMSE no change']:.3f} & "
+        bt = short(best_test[(r["Indicator"], r["h"])]) if full else "--"
+        lines.append(f"{r['Indicator']} & {r['h']} & {short(r['Best model (validation)'])} & {bt} & {r['RMSE model']:.3f} & {r['RMSE no change']:.3f} & "
                      f"{r['RMSE trend']:.3f} & {r['RMSE average change']:.3f} & {r['RMSE model w/o GDP']:.3f} & "
-                     f"{r['p vs no change (BH)']:.3f} \\\\")
+                     f"${r['DM vs no change']:.2f}$ & {r['p vs no change']:.3f} & {r['p vs no change (BH)']:.3f} \\\\")
 out.append(table("Out-of-time forecasts: RMSE of the selected model and of each naive benchmark, by indicator and horizon",
-                 "tab:S10", "lclcccccc",
-                 "Indicator & $h$ & Model & Model & No change & Trend & Avg.\\ change & Model w/o GDP & $p_{BH}$ \\\\", lines,
-                 "Selected model chosen on the validation set (target years 2011--2015). $p_{BH}$: Benjamini--Hochberg-adjusted Diebold--Mariano $p$-value, model versus no change (two-sided), adjusted within each test sample. Excluding target years 2020--2021 removes the COVID-19 shock from the evaluation."))
+                 "tab:S10", "lcllcccccccc",
+                 "Indicator & $h$ & Selected & Best on test & Model & No change & Trend & Avg.\\ change & Model w/o GDP & DM & $p$ & $p_{BH}$ \\\\", lines,
+                 "Selected: model chosen on the validation set (target years 2011--2015); its RMSE is in column Model. Best on test: model with the lowest test RMSE among the four models with GDP features, full test period only; this is the basis for the count of six neural-network cases in Table 8. "
+                 "MLP: neural network; RF: random forest; GB: gradient boosting. DM: Diebold--Mariano statistic, selected model versus no change; a negative value means the model is less accurate. "
+                 "$p$: raw two-sided DM $p$-value; $p_{BH}$: Benjamini--Hochberg-adjusted $p$-value, adjusted within each test sample. Excluding target years 2020--2021 removes the COVID-19 shock from the evaluation."))
 
 # S11 dropped countries (C4)
 d = V["R9_dropped_countries"]
@@ -133,6 +141,21 @@ for _, r in t.iterrows():
 out.append(table("Education outcomes under alternative definitions of the education sample", "tab:S12", "llrccccc",
                  "Sample & Indicator & Countries & All & Low & Lower-mid & Upper-mid & High \\\\", lines,
                  "Main rule: countries with at least 20 of 34 annual observations of each of the three gross enrolment ratios. Original flag: coverage flag stored in the compiled Excel file (97 countries), whose rule is not documented. " + STAR))
+
+# S13 Nickell-bias check: half-panel jackknife (R2, C14)
+if os.path.exists("output/nickell_check.xlsx"):
+    nk = pd.read_excel("output/nickell_check.xlsx", sheet_name="SPJ")
+    pz = lambda b, se: 2 * (1 - __import__("scipy.stats").stats.norm.cdf(abs(b / se)))
+    lines = []
+    for _, r in nk.iterrows():
+        lines.append(f"{r['Indicator']} & {int(r['N']):,} & ${r['Low FE']:.3f}$ & ${r['Low SPJ']:.3f}{st(pz(r['Low SPJ'], r['Low SPJ se']))}$ ({r['Low SPJ se']:.3f}) & "
+                     f"${r['High FE']:.3f}$ & ${r['High SPJ']:.3f}{st(pz(r['High SPJ'], r['High SPJ se']))}$ ({r['High SPJ se']:.3f}) & "
+                     f"${r['High-Low FE']:.3f}$ & ${r['High-Low SPJ']:.3f}{st(r['High-Low SPJ p'])}$ ({r['High-Low SPJ se']:.3f}) \\\\")
+    out.append(table("Nickell-bias check: Eq.~(1) with the half-panel jackknife bias correction", "tab:S13", "lrcccccc",
+                     "Indicator & N & Low FE & Low SPJ & High FE & High SPJ & High $-$ Low FE & High $-$ Low SPJ \\\\", lines,
+                     "FE: two-way fixed-effects estimate of Eq.~(1) (baseline). SPJ: half-panel jackknife of Dhaene and Jochmans (2015, \\emph{Review of Economic Studies} 82: 991--1030), $2\\hat\\beta - (\\hat\\beta_{1}+\\hat\\beta_{2})/2$, where $\\hat\\beta_{1}$ and $\\hat\\beta_{2}$ are estimated on forecast origins 1991--2005 and 2006--2021. "
+                     f"Standard errors in parentheses from {int(pd.read_excel('output/nickell_check.xlsx', sheet_name='Settings').iloc[0, 1])} country (pairs) bootstrap replications of the whole procedure. $^{{*}}p<0.1$, $^{{**}}p<0.05$, $^{{***}}p<0.01$."))
+
 
 open("paper/supplement_tables.tex", "w").write("\n".join(out))
 print("written paper/supplement_tables.tex")
