@@ -68,6 +68,6 @@ Bank classification in 2000. Main preprocessing choices:
 ## Citation
 
 Manasova, G.M.; Mekuria, R.R.; Chebsi, H. Can GDP Growth Predict Future Social Development? Submitted to *Economies*, 2026.
-Archived at Zenodo: [https://doi.org/10.5281/zenodo.25463350](https://doi.org/10.5281/zenodo.25463350) (release v1.2.0).
+Archived at Zenodo: [https://doi.org/10.5281/zenodo.25481715](https://doi.org/10.5281/zenodo.25481715) (release v1.3.0).
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25463350.svg)](https://doi.org/10.5281/zenodo.25463350)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25481715.svg)](https://doi.org/10.5281/zenodo.25481715)
