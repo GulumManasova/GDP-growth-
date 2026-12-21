@@ -4,6 +4,7 @@
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{booktabs}
+\usepackage{makecell}
 \usepackage{adjustbox}
 \usepackage{xcolor}
 \usepackage{textcomp}
@@ -256,10 +257,16 @@ Table~\ref{tab:robust} shows that the pooled coefficients are robust in sign. Wi
 \centering
 \caption{Robustness of the pooled growth coefficient}\label{tab:robust}
 \centering
-\scriptsize\setlength{\tabcolsep}{2.5pt}
+\footnotesize
 \begin{tabular}{lcccccc}
 \toprule
-Indicator & Baseline & Wild-bootstrap $p$ & No controls & Extra controls & Origins 2000--2024 & No current level \\
+\textbf{Indicator} &
+\textbf{Baseline} &
+\makecell{\textbf{Wild-bootstrap}\\$\boldsymbol{p}$} &
+\makecell{\textbf{No}\\\textbf{controls}} &
+\makecell{\textbf{Extra}\\\textbf{controls}} &
+\makecell{\textbf{Origins}\\\textbf{2000--2024}} &
+\makecell{\textbf{No current}\\\textbf{level}} \\
 \midrule
 Primary enrolment & $0.068$ & 0.217 & $0.109^{**}$ & $0.078$ & $0.068$ & $-0.081$ \\
 Secondary enrolment & $0.123^{**}$ & 0.021 & $0.131^{***}$ & $0.171^{**}$ & $0.153^{*}$ & $0.121^{**}$ \\
