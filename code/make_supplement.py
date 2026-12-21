@@ -125,14 +125,44 @@ out.append(table("Out-of-time forecasts: RMSE of the selected model and of each 
                  "Indicator & $h$ & Selected & Best on test & Model & No change & Trend & Avg.\\ change & Model w/o GDP & DM & $p$ & $p_{BH}$ \\\\", lines,
                  "Selected: model chosen on the validation set (target years 2011--2015); its RMSE is in column Model. Best on test: model with the lowest test RMSE among the four models with GDP features, full test period only; this is the basis for the count of six neural-network cases in Table 8. "
                  "MLP: neural network; RF: random forest; GB: gradient boosting. DM: Diebold--Mariano statistic, selected model versus no change; a negative value means the model is less accurate. "
-                 "$p$: raw two-sided DM $p$-value; $p_{BH}$: Benjamini--Hochberg-adjusted $p$-value, adjusted within each test sample. Excluding target years 2020--2021 removes the COVID-19 shock from the evaluation."))
+                 "$p$: raw two-sided DM $p$-value; $p_{BH}$: Benjamini--Hochberg-adjusted $p$-value, adjusted within each test sample. Excluding target years 2020--2021 removes the COVID-19 shock from the evaluation. The test of the model against the model without GDP features is in Table~S14."))
+
+# S14 added value of GDP features (R3, supervisor C4/C8)
+f = V["R10_forecast_by_case_rmse"]
+lines = []
+for s_name, d in f.groupby("Sample", sort=False):
+    lines.append(f"\\multicolumn{{8}}{{l}}{{\\emph{{Test sample: {s_name}}}}} \\\\")
+    for _, r in d.iterrows():
+        lines.append(f"{r['Indicator']} & {r['h']} & {r['Best model (validation)'].replace('NeuralNet(MLP)', 'MLP').replace('RandomForest', 'RF').replace('GradBoost', 'GB')} & {r['RMSE model']:.3f} & {r['RMSE model w/o GDP']:.3f} & "
+                     f"${r['DM GDP adds']:.2f}$ & {r['p GDP adds']:.3f} & {r['p GDP adds (BH)']:.3f} \\\\")
+S14 = table("Out-of-time forecasts: added value of the GDP features (selected model with versus without GDP features)",
+                 "tab:S14", "lclccccc",
+                 "Indicator & $h$ & Selected & With GDP & Without GDP & DM & $p$ & $p_{BH}$ \\\\", lines,
+                 "With GDP / Without GDP: test RMSE of the model selected on the validation set, estimated with and without the GDP features (current growth, two lags, three-year average growth and log GDP per capita); the RMSE with GDP is the column Model in Table~S10. "
+                 "DM: Diebold--Mariano statistic on squared errors with country-clustered standard errors; a positive value means that the GDP features make the forecast more accurate. "
+                 "$p$: raw two-sided $p$-value; $p_{BH}$: Benjamini--Hochberg-adjusted $p$-value, adjusted within each test sample. These tests give the counts in the rows on GDP features in Table 8.")
+
+# S15 Eq. (1) without the remittance control (R3, supervisor C4/C6)
+nr = pd.read_excel("output/no_remit_check.xlsx")
+lines = []
+for ind, d in nr.groupby("Indicator", sort=False):
+    for _, r in d.iterrows():
+        spec = {"Baseline": "Baseline", "Without remittances": "No remittances",
+                "Without remittances, baseline countries": "No remittances, baseline countries"}[r["Specification"]]
+        lines.append(f"{ind} & {spec} & {int(r['Countries'])} & {int(r['High-income countries'])} & "
+                     f"${r['Low b']:.3f}{st(r['Low p'])}$ & ${r['High b']:.3f}{st(r['High p'])}$ & ${r['High-Low']:.3f}{st(r['High-Low p'])}$ & {r['Stronger in']} \\\\")
+S15 = table("Eq.~(1) without the remittance control", "tab:S15", "llrrcccc",
+            "Indicator & Specification & Countries & High-income & Low & High & High $-$ Low & Stronger in \\\\", lines,
+            "No remittances: Eq.~(1) without the remittance control, so that Bahrain, Singapore and the United Arab Emirates, which lack only remittance data, enter the regression; the other countries in Table~S11 still lack inflation data. "
+            "No remittances, baseline countries: the same model on the countries of the baseline regression, which separates the effect of the omitted control from that of the additional countries. "
+            "Low, High: growth coefficients of the low- and high-income groups; Stronger in: linear income-trend contrast, $p<0.05$. Standard errors clustered by country. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.")
 
 # S11 dropped countries (C4)
 d = V["R9_dropped_countries"]
 lines = [f"{r['Model']} & {r['Country']} & {r['Income group']} & {r['Variables never observed'].replace('remit', 'remittances').replace('infl_slog', 'inflation')} \\\\" for _, r in d.iterrows()]
 out.append(table("Countries in the dataset but not in the regression samples of Eq.~(1)", "tab:S11", "llll",
                  "Model & Country & 2000 group & Control never observed \\\\", lines,
-                 "A country enters Eq.~(1) only if at least one year has the three-year lead of the outcome and all controls. Countries in the sample / in the regressions: " + "; ".join(f"{r['Model']} {r['Countries in dataset']}/{r['Countries in regression']}" for _, r in V["R9_sample_sizes"].iterrows()) + "."))
+                 "A country enters Eq.~(1) only if at least one year has the three-year lead of the outcome and all controls. Countries in the sample / in the regressions: " + "; ".join(f"{r['Model']} {r['Countries in dataset']}/{r['Countries in regression']}" for _, r in V["R9_sample_sizes"].iterrows()) + ". Without the remittance control, Bahrain, Singapore and the United Arab Emirates re-enter (Table~S15)."))
 
 t = V["R12_edu_sample_full"]
 lines = []
@@ -157,5 +187,7 @@ if os.path.exists("output/nickell_check.xlsx"):
                      f"Standard errors in parentheses from {int(pd.read_excel('output/nickell_check.xlsx', sheet_name='Settings').iloc[0, 1])} country (pairs) bootstrap replications of the whole procedure. $^{{*}}p<0.1$, $^{{**}}p<0.05$, $^{{***}}p<0.01$."))
 
 
+out.append(S14)
+out.append(S15)
 open("paper/supplement_tables.tex", "w").write("\n".join(out))
 print("written paper/supplement_tables.tex")

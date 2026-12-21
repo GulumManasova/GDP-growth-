@@ -1,7 +1,7 @@
 # Can GDP Growth Predict Future Social Development?
 
 Replication package for the article by **Gulum Manasovna Manasova**, **Remudin Reshid Mekuria** and **Hussein Chebsi**
-(Ala-Too International University, Bishkek), submitted to *Economies* (MDPI). Revised version R2, December 2026.
+(Ala-Too International University, Bishkek), submitted to *Economies* (MDPI). Final version R3, December 2026 (submitted to Social Indicators Research).
 
 The study uses World Bank data for 155 countries over 1991–2024. It tests whether GDP growth predicts the change
 over the next three years in ten education, health and labour-market indicators, whether this differs across
@@ -18,10 +18,12 @@ code/      gdp_social_analysis.py   main analysis: Tables 1-4, 8, Figures 1-3
                                     regressions, no current level, 2000-2024, gross <= 100%, COVID, ...)
            gradient_summary.py      income-gradient summary across specifications (Tables 6-7)
            nickell_check.py         half-panel jackknife check of the Nickell bias (Table S13)
-           make_supplement.py       builds paper/supplement_tables.tex (Tables S1-S13)
-output/    results.xlsx, revision_results.xlsx, gradient_summary.xlsx, nickell_check.xlsx, fig1-fig3 (.png, .jpg)
+           no_remit_check.py        Eq. (1) without the remittance control (Table S15)
+           make_supplement.py       builds paper/supplement_tables.tex (Tables S1-S15)
+output/    results.xlsx, revision_results.xlsx, gradient_summary.xlsx, nickell_check.xlsx, no_remit_check.xlsx, fig1-fig3 (.png, .jpg)
 paper/     economies_manuscript.tex/.pdf (MDPI template), supplementary_materials.tex/.pdf, figures/
-docs/      Literature_Matrix_R1 (.md/.pdf), Response_to_comments_R1 and _R2 (.md/.pdf)
+           social_indicators_research/  manuscript in the Springer Nature template (journal version)
+docs/      Literature_Matrix_R1 (.md/.pdf), Response_to_comments_R1, _R2 and _R3 (.md/.pdf)
 ```
 
 ## How to run
@@ -34,6 +36,7 @@ python code/gdp_social_analysis.py      # ~2 min
 python code/robustness_revision.py      # ~10 min (bootstrap replications)
 python code/gradient_summary.py         # ~1 min
 python code/nickell_check.py            # ~10 min (199 bootstrap replications)
+python code/no_remit_check.py           # <1 min
 python code/make_supplement.py          # writes paper/supplement_tables.tex
 ```
 

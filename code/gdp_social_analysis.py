@@ -310,7 +310,7 @@ P = rel.pivot(index="Indicator", columns="Group", values="p")
 order_r = [LABEL[o] for o in OUTCOMES]
 order_c = [GSHORT[g] for g in GROUPS]
 M, P = M.loc[order_r, order_c], P.loc[order_r, order_c]
-fig, ax = plt.subplots(figsize=(7.5, 6))
+fig, ax = plt.subplots(figsize=(6, 5))
 lim = np.nanmax(np.abs(M.values))
 im = ax.imshow(M.values, cmap="RdBu", vmin=-lim, vmax=lim, aspect="auto")
 ax.set_xticks(range(4), order_c)
@@ -319,24 +319,27 @@ for i in range(M.shape[0]):
     for j in range(M.shape[1]):
         ax.text(j, i, f"{M.iat[i, j]:.0f}{stars(P.iat[i, j])}", ha="center", va="center", fontsize=9)
 plt.colorbar(im, ax=ax, label="% of typical 3-year change (positive = better)")
-ax.set_title("Association of a 1-SD growth shock with the 3-year change, by 2000 income group", fontsize=10)
 plt.tight_layout()
-plt.savefig(f"{OUT}/fig1_relative_effects.png", dpi=200)
-plt.savefig(f"{OUT}/fig1_relative_effects.jpg", dpi=200)
+plt.savefig(f"{OUT}/fig1_relative_effects.png", dpi=600)
+plt.savefig(f"{OUT}/fig1_relative_effects.jpg", dpi=300)
+plt.savefig(f"{OUT}/Fig1.pdf")
+plt.savefig(f"{OUT}/Fig1.eps")
 plt.close()
 
 # Figure 2: coefficients with 95% CI
-fig, axes = plt.subplots(2, 5, figsize=(16, 6.5), sharex=True)
+fig, axes = plt.subplots(5, 2, figsize=(6.5, 9), sharex=True)
 for ax, o in zip(axes.flat, OUTCOMES):
     c = coefs[coefs["o"] == o]
     ax.errorbar(range(4), c["b"], yerr=[c["b"] - c["lo"], c["hi"] - c["b"]], fmt="o", capsize=3)
     ax.axhline(0, color="grey", lw=0.8)
-    ax.set_title(LABEL[o], fontsize=10)
-    ax.set_xticks(range(4), order_c, rotation=30, fontsize=8)
-fig.suptitle("Association of +1 p.p. GDP growth with the change over the next 3 years (95% CI)")
+    ax.set_title(LABEL[o], fontsize=9)
+    ax.set_xticks(range(4), order_c, fontsize=8)
+    ax.tick_params(axis="y", labelsize=8)
 plt.tight_layout()
-plt.savefig(f"{OUT}/fig2_coefficients_by_group.png", dpi=200)
-plt.savefig(f"{OUT}/fig2_coefficients_by_group.jpg", dpi=200)
+plt.savefig(f"{OUT}/fig2_coefficients_by_group.png", dpi=600)
+plt.savefig(f"{OUT}/fig2_coefficients_by_group.jpg", dpi=300)
+plt.savefig(f"{OUT}/Fig2.pdf")
+plt.savefig(f"{OUT}/Fig2.eps")
 plt.close()
 
 # %% 5. Robustness ----------------------------------------------------------------
@@ -567,19 +570,25 @@ xl["7_rf_future_growth"] = rf_rev.round(3)
 xl["7_rf_importance"] = imp.reset_index(drop=True).round(4)
 print(rf_rev.round(3).to_string(index=False))
 
-fig, axes = plt.subplots(1, 2, figsize=(13, 6))
+fig, axes = plt.subplots(1, 2, figsize=(7.5, 5.5))
 r_ = rev.sort_values("Effect of +1 SD on avg growth next 3y (p.p.)")
 b = r_["Effect of +1 SD on avg growth next 3y (p.p.)"]
 axes[0].errorbar(b, range(len(r_)), xerr=[b - r_["lo"], r_["hi"] - b], fmt="o", capsize=3)
-axes[0].set_yticks(range(len(r_)), r_["Variable"])
+axes[0].set_yticks(range(len(r_)), r_["Variable"], fontsize=8)
 axes[0].axvline(0, color="grey", lw=0.8)
-axes[0].set_title("(A) +1 SD -> avg growth next 3 years (p.p., two-way FE, exploratory)")
+axes[0].set_title("a", loc="left", fontweight="bold")
+axes[0].set_xlabel("Avg. GDP growth, next 3 years (p.p.) per +1 SD", fontsize=8)
 top = imp.head(12).iloc[::-1]
 axes[1].barh(top["Variable"], top["Importance"], xerr=top["SD"])
-axes[1].set_title("(B) Random forest permutation importance (test set)")
+axes[1].set_title("b", loc="left", fontweight="bold")
+axes[1].set_xlabel("Permutation importance (test set)", fontsize=8)
+axes[1].tick_params(labelsize=8)
+axes[0].tick_params(axis="x", labelsize=8)
 plt.tight_layout()
-plt.savefig(f"{OUT}/fig3_reverse_direction.png", dpi=200)
-plt.savefig(f"{OUT}/fig3_reverse_direction.jpg", dpi=200)
+plt.savefig(f"{OUT}/fig3_reverse_direction.png", dpi=600)
+plt.savefig(f"{OUT}/fig3_reverse_direction.jpg", dpi=300)
+plt.savefig(f"{OUT}/Fig3.pdf")
+plt.savefig(f"{OUT}/Fig3.eps")
 plt.close()
 
 # %% Save all tables --------------------------------------------------------------

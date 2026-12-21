@@ -39,7 +39,7 @@ Faculty of Engineering and Informatics, Ala-Too International University, Bishke
 \corres{Correspondence: gulum.manasova@alatoo.edu.kg}
 
 % Abstract (Do not insert blank lines, i.e. \\)
-\abstract{Governments and international organisations often treat GDP growth as a signal of future improvements in living conditions. This study tests whether that signal is reliable. Using World Bank data for 155 countries over 1991--2024, it examines whether GDP growth predicts the change in ten education, health and labour-market indicators over the following three years, whether this link differs across income groups, whether GDP improves out-of-sample forecasts, and whether social indicators in turn predict growth. Growth predicts the three-year change in 6 of the 10 indicators, and the association is concentrated in richer countries: in high-income countries, one additional percentage point of growth is followed by a fall in unemployment of 0.21 to 0.37 points over three years, depending on the specification, whereas in low-income countries the association is close to zero. Growth predicts secondary and tertiary enrolment only modestly, and the education results are sensitive to the use of gross enrolment ratios, which often exceed 100\%; growth does not predict life expectancy. Out of sample, models rarely forecast social change more accurately than assuming no change. Over a three-year horizon, no education, health or participation indicator predicts future growth. GDP growth is therefore a conditional predictor of social development: a useful signal for labour markets in richer economies, but a weak one for labour markets in the poorest countries.}
+\abstract{Governments and international organisations often treat GDP growth as a signal of future improvements in living conditions. This study tests whether that signal is reliable. Using World Bank data for 155 countries over 1991--2024, it examines whether GDP growth predicts the change in ten education, health and labour-market indicators over the following three years, whether this link differs across income groups, whether GDP improves out-of-sample forecasts, and whether social indicators in turn predict growth. Growth predicts the three-year change in 6 of the 10 indicators, and the association is concentrated in richer countries: in high-income countries, one additional percentage point of growth is followed by a fall in unemployment of 0.19 to 0.37 points over three years, depending on the specification, whereas in low-income countries the association is close to zero. Growth predicts secondary and tertiary enrolment only modestly, and the education results are sensitive to the use of gross enrolment ratios, which often exceed 100\%; growth does not predict life expectancy. Out of sample, models rarely forecast social change more accurately than assuming no change. Over a three-year horizon, no education, health or participation indicator predicts future growth. GDP growth is therefore a conditional predictor of social development: a useful signal for labour markets in richer economies, but a weak one for labour markets in the poorest countries.}
 
 \keyword{economic growth; social development; forecasting; machine learning; income groups; Okun's law; panel data}
 
@@ -69,7 +69,7 @@ RQ1 and RQ2 concern prediction within countries over time, RQ3 tests whether thi
 \subsection{Contribution}
 The study contributes in four ways. It gives an indicator-by-indicator answer for ten indicators, including separate labour-market outcomes for women and men; it shows that the short-run association of growth with labour-market outcomes rises steeply with income, but its association with education and health does not; it evaluates forecasts strictly out of time with formal tests, a correction for multiple comparisons and a check that excludes the COVID-19 shock; and it tests the reverse direction. The results are relevant for governments in low- and lower-middle-income countries, for international organisations that translate growth projections into social projections, and for researchers who forecast development outcomes with machine learning.
 
-The rest of the paper is organised as follows. Section~\ref{sec:lit} reviews the literature, Section~\ref{sec:method} describes the data and methods, Section~\ref{sec:results} presents the results, Section~\ref{sec:discussion} discusses them, and Section~\ref{sec:conclusion} concludes. Supplementary Tables S1--S13 report additional results.
+The rest of the paper is organised as follows. Section~\ref{sec:lit} reviews the literature, Section~\ref{sec:method} describes the data and methods, Section~\ref{sec:results} presents the results, Section~\ref{sec:discussion} discusses them, and Section~\ref{sec:conclusion} concludes. Supplementary Tables S1--S15 report additional results.
 
 \section{Literature Review}\label{sec:lit}
 
@@ -166,7 +166,7 @@ where $G_i$ is the 2000 income group, $\mathbf{X}_{i,t}$ the controls, and $\alp
 
 To test whether the association rises with income, the linear contrast $c'\beta$ is computed with weights $c = s\,(-3,-1,1,3)$, where $s=+1$ for indicators for which higher values are better and $s=-1$ for unemployment. A significantly positive contrast means a stronger association in richer countries. The difference between the high- and low-income coefficients is reported as well; a ratio of the two is not used, because the low-income coefficients are close to zero and the ratio is therefore very imprecise (Table~S5). To compare groups with different volatility, the association of a one-standard-deviation growth shock is also expressed as a percentage of the mean absolute three-year change of the indicator in that group.
 
-Eq.~\eqref{eq:main} lets only the growth slope vary by group. Five robustness checks relax its assumptions: estimating the model separately in each group, so that all slopes, fixed effects and controls are group-specific; dropping the current level $y_{i,t}$; using time-varying income quartiles; restricting forecast origins to 2000--2024; and, for education, restricting the sample to country-years with gross ratios of at most 100\% at $t$ and $t+3$. Adding and removing controls is examined as well.
+Eq.~\eqref{eq:main} lets only the growth slope vary by group. Five robustness checks relax its assumptions: estimating the model separately in each group, so that all slopes, fixed effects and controls are group-specific; dropping the current level $y_{i,t}$; using time-varying income quartiles; restricting forecast origins to 2000--2024; and, for education, restricting the sample to country-years with gross ratios of at most 100\% at $t$ and $t+3$. Adding and removing controls is examined as well; in particular, the model is re-estimated without the remittance control, which is never observed for some countries.
 
 \subsection{Machine-learning forecasts and validation (RQ3)}
 The change $y_{i,t+h}-y_{i,t}$ of six core indicators is forecast for $h\in\{1,3,5\}$ with four models: Ridge regression, random forest, gradient boosting and a multilayer-perceptron neural network (MLP). The features are the indicator's own history (current level, one-year and three-year past changes), GDP features (current growth, two lags, three-year average growth and log GDP per capita) and the controls. Models are trained on observations whose target year is 2015 or earlier and tested on forecast origins from 2016 onward with target years up to 2024. The best model for each indicator and horizon is chosen on a validation set (the last five target years of the training period), not on the test set. Because the WDI series used are final, revised data rather than the vintages available in real time, the exercise is a pseudo-out-of-sample evaluation. The test period contains the COVID-19 shock, which dominates labour-market changes in 2020--2021; all results are therefore also reported for a test sample that excludes target years 2020 and 2021.
@@ -259,13 +259,13 @@ Figure~\ref{fig:rel} expresses the same results in relative terms. A one-standar
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.9\textwidth]{figures/fig1_relative_effects.jpg}
+\includegraphics[width=0.9\textwidth]{figures/Fig1.pdf}
 \caption{Association of a one-standard-deviation growth shock with the three-year change, as a percentage of the typical (mean absolute) three-year change, by indicator and 2000 income group. Positive values indicate a better outcome. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}\label{fig:rel}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\begin{adjustwidth}{-\extralength}{0cm}\centering\includegraphics[width=\linewidth]{figures/fig2_coefficients_by_group.jpg}\end{adjustwidth}
+\begin{adjustwidth}{-\extralength}{0cm}\centering\includegraphics[width=0.75\linewidth]{figures/Fig2.pdf}\end{adjustwidth}
 \caption{Association of +1 p.p.\ GDP growth with the change over the next three years, by 2000 income group, with 95\% confidence intervals (country-clustered).}\label{fig:coef}
 \end{figure}
 
@@ -303,7 +303,7 @@ Unemployment, male & $-0.066^{***}$ & $<0.001$ & $-0.055^{***}$ & $-0.056^{***}$
 \end{adjustwidth}
 \end{table}
 
-The income gradient of the labour-market associations is the most robust result of the study (Table~\ref{tab:gradient}). Male LFP, total LFP and all three unemployment rates respond significantly more strongly in richer countries in all five specifications, and no indicator responds significantly more strongly in poorer countries in any of them. Only female LFP depends on the definition of income groups. For total unemployment, the high-income coefficient lies between $-0.21$ and $-0.37$ across specifications, the low-income coefficient between $-0.026$ and $+0.005$, and the difference between them is significant at the 1\% level in every specification (Table~\ref{tab:unemp}).
+The income gradient of the labour-market associations is the most robust result of the study (Table~\ref{tab:gradient}). Male LFP, total LFP and all three unemployment rates respond significantly more strongly in richer countries in all five full-sample specifications, and no indicator responds significantly more strongly in poorer countries in any of them; only in the education sample restricted to gross ratios of at most 100\% does secondary enrolment respond more strongly in poorer countries (Table~S9). Only female LFP depends on the definition of income groups. For total unemployment, the high-income coefficient lies between $-0.19$ and $-0.37$ across specifications, the low-income coefficient between $-0.026$ and $+0.005$, and the difference between them is significant at the 1\% level in every specification (Table~\ref{tab:unemp}). Dropping the remittance control brings back the three countries that lack only remittance data (Bahrain, Singapore and the United Arab Emirates), so that all 29 high-income countries enter the regression; the income gradient remains significant for all six labour-market indicators, and the high-income unemployment coefficient remains significant but is smaller ($-0.186$, $p<0.01$). The smaller coefficient reflects the omitted control and the additional country-years rather than the three countries: on the baseline sample of 148 countries the coefficient without the control is $-0.197$ (Table~S15).
 
 The magnitude of the unemployment coefficients does depend on the specification. Dropping the current level $y_{i,t}$ leaves the education and LFP coefficients almost unchanged, but shrinks the pooled unemployment coefficients from about $-0.066$ to between $-0.020$ and $-0.043$ (Table~\ref{tab:robust}), and the low-income coefficient to zero (Table~\ref{tab:unemp}). The current level absorbs cyclical mean reversion: countries with high unemployment tend to grow faster afterwards (Section~\ref{sec:reverse}) and to see unemployment fall regardless. The baseline unemployment coefficients should therefore be read as conditional on the current unemployment level. Because the low-income coefficient is close to zero in every specification, the ratio of the high- and low-income coefficients is not informative: in the baseline it equals 12, but its 95\% bootstrap interval runs from $-43$ to $82$ (Table~S5).
 
@@ -314,24 +314,24 @@ The magnitude of the unemployment coefficients does depend on the specification.
 \centering
 \small
 
-\begin{tabular}{lccccc}
+\begin{tabular}{lcccccc}
 \toprule
-Indicator & 2000 groups & Time-varying quartiles & Separate by group & No current level & Origins 2000--2024 \\
+Indicator & \begin{tabular}[b]{@{}c@{}}2000\\groups\end{tabular} & \begin{tabular}[b]{@{}c@{}}Time-varying\\quartiles\end{tabular} & \begin{tabular}[b]{@{}c@{}}Separate\\by group\end{tabular} & \begin{tabular}[b]{@{}c@{}}No current\\level\end{tabular} & \begin{tabular}[b]{@{}c@{}}Origins\\2000--2024\end{tabular} & \begin{tabular}[b]{@{}c@{}}Gross ratios\\$\le$100\%\end{tabular} \\
 \midrule
-Primary enrolment & -- & -- & -- & -- & -- \\
-Secondary enrolment & -- & -- & -- & -- & -- \\
-Tertiary enrolment & -- & -- & -- & -- & -- \\
-Life expectancy & -- & -- & -- & -- & -- \\
-LFP, female & \checkmark & -- & \checkmark & \checkmark & \checkmark \\
-LFP, male & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
-LFP, total & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
-Unemployment, total & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
-Unemployment, female & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
-Unemployment, male & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+Primary enrolment & -- & -- & -- & -- & -- & -- \\
+Secondary enrolment & -- & -- & -- & -- & -- & $\triangledown$ \\
+Tertiary enrolment & -- & -- & -- & -- & -- & -- \\
+Life expectancy & -- & -- & -- & -- & -- & n.a. \\
+LFP, female & \checkmark & -- & \checkmark & \checkmark & \checkmark & n.a. \\
+LFP, male & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & n.a. \\
+LFP, total & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & n.a. \\
+Unemployment, total & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & n.a. \\
+Unemployment, female & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & n.a. \\
+Unemployment, male & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & n.a. \\
 \bottomrule
 \end{tabular}
 
-\par\vspace{3pt}\noindent{\footnotesize{\checkmark: income-trend contrast significant at $p<0.05$ in the direction of richer countries; --: no significant difference. No indicator is significantly stronger in poorer countries in any specification. Separate by group: Eq.~\eqref{eq:main} estimated separately in each group, so that all coefficients and fixed effects are group-specific (Table~S3). Time-varying quartiles: GDP-per-capita quartile in the same year (Table~S7). Coefficients for each specification are in Tables~S2--S4, S7 and S8.}}
+\par\vspace{3pt}\noindent{\footnotesize{\checkmark: income-trend contrast significant at $p<0.05$ in the direction of richer countries; $\triangledown$: significant at $p<0.05$ in the direction of poorer countries; --: no significant difference; n.a.: not applicable. In the first five specifications, which use the full sample, no indicator is significantly stronger in poorer countries. Gross ratios $\le$100\%: education sample restricted to country-years with gross enrolment ratios of at most 100\% at $t$ and $t+3$ (Table~S9); in this restricted sample, secondary enrolment responds more strongly in poorer countries. Separate by group: Eq.~\eqref{eq:main} estimated separately in each group, so that all coefficients and fixed effects are group-specific (Table~S3). Time-varying quartiles: GDP-per-capita quartile in the same year (Table~S7). Coefficients for each specification are in Tables~S2--S4 and S7--S9.}}
 
 \end{adjustwidth}
 \end{table}
@@ -350,17 +350,18 @@ Without the current level & $0.005$ & $-0.218^{***}$ & $-0.223^{***}$ \\
 Separate regressions by group & $-0.008$ & $-0.370^{***}$ & $-0.362^{***}$ \\
 Time-varying quartiles (lowest vs.\ highest) & $-0.023^{*}$ & $-0.211^{***}$ & $-0.188^{***}$ \\
 Origins 2000--2024 & $-0.026^{*}$ & $-0.265^{***}$ & $-0.239^{***}$ \\
+Without the remittance control & $-0.020$ & $-0.186^{***}$ & $-0.166^{***}$ \\
 \bottomrule
 \end{tabular}
 
-\par\vspace{3pt}\noindent{\footnotesize{Change in the unemployment rate over the next three years per +1 p.p.\ of growth. Standard errors clustered by country; for separate regressions the difference is tested assuming independent samples. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}}
+\par\vspace{3pt}\noindent{\footnotesize{Change in the unemployment rate over the next three years per +1 p.p.\ of growth. Standard errors clustered by country; for separate regressions the difference is tested assuming independent samples. Without the remittance control, 151 countries enter the regression instead of 148, including all 29 high-income countries (Table~S15). $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}}
 
 \end{table}
 
 For education, the gross-ratio problem matters. In the education sample, 54\% of primary and 24\% of secondary observations exceed 100\%. When the sample is restricted to country-years with gross ratios of at most 100\% at both $t$ and $t+3$, the pooled primary-enrolment coefficient rises from 0.068 to 0.090 ($p<0.1$), and in low-income countries it becomes 0.232 ($p<0.01$), whereas the secondary coefficient falls to 0.069 ($p<0.1$) and the tertiary coefficient remains significant (0.105, $p<0.05$) (Table~S9). The null result for primary enrolment in the full sample therefore largely reflects the measure: where gross ratios exceed 100\%, a fall can reflect less over-age enrolment rather than less schooling. Net enrolment or completion rates would be a cleaner test but are not available with sufficient coverage in the dataset.
 
 \subsection{Out-of-sample forecasting (RQ3)}
-Table~\ref{tab:fc} summarises the forecasting results for six indicators and three horizons; RMSEs for each case are in Table~S10. On the full test period, the model selected on the validation set has a lower test error than the ``no change'' forecast in 8 of 18 cases, but the gain is statistically significant in only one case (female LFP at $h=1$), and in none after the Benjamini--Hochberg correction. In four cases, the selected model is significantly \emph{worse} than ``no change'' (primary enrolment at $h=5$, secondary enrolment at $h=1$ and $h=5$, and unemployment at $h=5$), and all four remain significant after the correction (adjusted $p$ between 0.013 and 0.041). The models therefore do not merely fail to beat ``no change'': in these four cases they are significantly worse even after correcting for multiple testing. Adding GDP features to an indicator's own history improves accuracy significantly in 4 of 18 cases (2 after correction: secondary enrolment and life expectancy at $h=5$), and makes forecasts significantly worse in two cases. The neural network was the most accurate model on the test set in 6 of 18 cases (column ``Best on test'' in Table~S10), but its average skill relative to the best naive forecast was lower than that of the best tree-based or linear model ($-0.04$ versus $-0.01$), in line with \citet{grinsztajn2022}.
+Table~\ref{tab:fc} summarises the forecasting results for six indicators and three horizons; RMSEs for each case are in Table~S10. On the full test period, the model selected on the validation set has a lower test error than the ``no change'' forecast in 8 of 18 cases, but the gain is statistically significant in only one case (female LFP at $h=1$), and in none after the Benjamini--Hochberg correction. In four cases, the selected model is significantly \emph{worse} than ``no change'' (primary enrolment at $h=5$, secondary enrolment at $h=1$ and $h=5$, and unemployment at $h=5$), and all four remain significant after the correction (adjusted $p$ between 0.013 and 0.041). The models therefore do not merely fail to beat ``no change'': in these four cases they are significantly worse even after correcting for multiple testing. Adding GDP features to an indicator's own history improves accuracy significantly in 4 of 18 cases (2 after correction: secondary enrolment and life expectancy at $h=5$), and makes forecasts significantly worse in two cases (tertiary enrolment and unemployment at $h=3$, the latter also after correction); the tests for each case are in Table~S14. The neural network was the most accurate model on the test set in 6 of 18 cases (column ``Best on test'' in Table~S10), but its average skill relative to the best naive forecast was lower than that of the best tree-based or linear model ($-0.04$ versus $-0.01$), in line with \citet{grinsztajn2022}.
 
 The COVID-19 shock masks a small short-run gain. When target years 2020 and 2021 are excluded, the selected model is significantly better than ``no change'' after correction in three cases: total unemployment at $h=1$ (RMSE 0.74 versus 0.85, a 13\% reduction), female LFP at $h=1$ and life expectancy at $h=3$; the unemployment and female-LFP forecasts are also significantly better than the best naive forecast. At longer horizons the models remain no better, and in several cases significantly worse, than assuming no change.
 
@@ -401,8 +402,8 @@ Figure~\ref{fig:rev} reports the exploratory screening of all variables. Over a 
 
 \begin{figure}[H]
 \centering
-\begin{adjustwidth}{-\extralength}{0cm}\centering\includegraphics[width=\linewidth]{figures/fig3_reverse_direction.jpg}\end{adjustwidth}
-\caption{Reverse direction (exploratory). (A) Association of a one-standard-deviation change in each variable with average GDP growth over the next three years (two-way fixed effects, one variable at a time, 95\% confidence intervals). (B) Random-forest permutation importance on the test set.}\label{fig:rev}
+\begin{adjustwidth}{-\extralength}{0cm}\centering\includegraphics[width=\linewidth]{figures/Fig3.pdf}\end{adjustwidth}
+\caption{Reverse direction (exploratory). (a) Association of a one-standard-deviation change in each variable with average GDP growth over the next three years (two-way fixed effects, one variable at a time, 95\% confidence intervals). (b) Random-forest permutation importance on the test set.}\label{fig:rev}
 \end{figure}
 
 \section{Discussion}\label{sec:discussion}
@@ -424,7 +425,7 @@ First, the coefficients are predictive rather than causal; growth and social out
 Can GDP growth predict future social development? The answer of this study is: \emph{conditionally}. The four research questions receive the following answers.
 \begin{itemize}
   \item \textbf{RQ1:} Yes, for 6 of 10 indicators at the 5\% level. Growth predicts the three-year change in the three unemployment rates and total labour-force participation and, more modestly, in secondary and tertiary enrolment; female and male participation are significant at the 10\% level, and primary enrolment and life expectancy are not significant. The null result for primary enrolment is largely a feature of the gross enrolment ratio: once observations with gross ratios above 100\% are excluded, primary enrolment becomes significant at the 10\% level, and at the 1\% level in low-income countries (Section~\ref{sec:robust}).
-  \item \textbf{RQ2:} Yes, the predictive power differs strongly by income. The labour-market associations are concentrated in high-income countries, where one additional percentage point of growth is followed by a fall in unemployment of 0.21 to 0.37 points over three years, depending on the specification (0.29 in the baseline), whereas in low-income countries the association is close to zero in every specification. This means that growth does not predict \emph{measured} labour-market change in these countries, not that it leaves workers unaffected, since output fluctuations there mainly change hours and incomes in agriculture and informal work. In the full sample, no indicator responds significantly more strongly in poorer countries; once gross ratios above 100\% are excluded, secondary enrolment does (Table~S9).
+  \item \textbf{RQ2:} Yes, the predictive power differs strongly by income. The labour-market associations are concentrated in high-income countries, where one additional percentage point of growth is followed by a fall in unemployment of 0.19 to 0.37 points over three years, depending on the specification (0.29 in the baseline), whereas in low-income countries the association is close to zero in every specification. This means that growth does not predict \emph{measured} labour-market change in these countries, not that it leaves workers unaffected, since output fluctuations there mainly change hours and incomes in agriculture and informal work. In the full sample, no indicator responds significantly more strongly in poorer countries; once gross ratios above 100\% are excluded, secondary enrolment does (Table~S9).
   \item \textbf{RQ3:} Mostly no. Over the full test period no model beats the simple ``no change'' forecast once multiple testing is taken into account; outside the COVID-19 years, models improve only short-horizon forecasts, most clearly for unemployment one year ahead.
   \item \textbf{RQ4:} No, in the short run. Over a three-year horizon, no education, health or participation indicator predicts future growth after correction for multiple testing; only cyclical unemployment does. Long-run effects of schooling on growth are outside the scope of this test.
 \end{itemize}
@@ -436,7 +437,7 @@ Future research could use net enrolment and completion rates, subnational data t
 \vspace{6pt}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\supplementary{The following supporting information can be downloaded at the journal website and at the repository below: Tables S1--S13 (within-group cross-country gradients; Eq.~(1) with standard errors; separate regressions by income group; results without the current level; high- versus low-income ratio; wild-bootstrap $p$-values; time-varying quartiles; origins 2000--2024; gross ratios of at most 100\%; forecast RMSEs by case; countries outside the regression samples; alternative definitions of the education sample; half-panel jackknife correction for the Nickell bias).}
+\supplementary{The following supporting information can be downloaded at the journal website and at the repository below: Tables S1--S15 (within-group cross-country gradients; Eq.~(1) with standard errors; separate regressions by income group; results without the current level; high- versus low-income ratio; wild-bootstrap $p$-values; time-varying quartiles; origins 2000--2024; gross ratios of at most 100\%; forecast RMSEs by case; countries outside the regression samples; alternative definitions of the education sample; half-panel jackknife correction for the Nickell bias; added value of the GDP features in the forecasts; Eq.~(1) without the remittance control).}
 
 \authorcontributions{Conceptualization, G.M.M. and R.R.M.; methodology, G.M.M. and R.R.M.; software, G.M.M.; formal analysis, G.M.M.; data curation, G.M.M.; writing---original draft preparation, G.M.M.; validation, R.R.M. and H.C.; writing---review and editing, R.R.M. and H.C.; visualization, G.M.M.; supervision, R.R.M. and H.C.; project administration, H.C. All authors have read and agreed to the published version of the manuscript.}
 

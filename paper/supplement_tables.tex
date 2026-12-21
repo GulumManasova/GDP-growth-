@@ -269,7 +269,7 @@ Unemployment, total & 5 & GB & -- & 2.587 & 2.062 & 3.271 & 2.497 & 2.576 & $-2.
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\par\vspace{3pt}\noindent{\footnotesize{Selected: model chosen on the validation set (target years 2011--2015); its RMSE is in column Model. Best on test: model with the lowest test RMSE among the four models with GDP features, full test period only; this is the basis for the count of six neural-network cases in Table 8. MLP: neural network; RF: random forest; GB: gradient boosting. DM: Diebold--Mariano statistic, selected model versus no change; a negative value means the model is less accurate. $p$: raw two-sided DM $p$-value; $p_{BH}$: Benjamini--Hochberg-adjusted $p$-value, adjusted within each test sample. Excluding target years 2020--2021 removes the COVID-19 shock from the evaluation.}}
+\par\vspace{3pt}\noindent{\footnotesize{Selected: model chosen on the validation set (target years 2011--2015); its RMSE is in column Model. Best on test: model with the lowest test RMSE among the four models with GDP features, full test period only; this is the basis for the count of six neural-network cases in Table 8. MLP: neural network; RF: random forest; GB: gradient boosting. DM: Diebold--Mariano statistic, selected model versus no change; a negative value means the model is less accurate. $p$: raw two-sided DM $p$-value; $p_{BH}$: Benjamini--Hochberg-adjusted $p$-value, adjusted within each test sample. Excluding target years 2020--2021 removes the COVID-19 shock from the evaluation. The test of the model against the model without GDP features is in Table~S14.}}
 \end{table}
 
 \begin{table}[H]
@@ -294,7 +294,7 @@ other outcomes & Turkmenistan & Lower-middle income & inflation \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\par\vspace{3pt}\noindent{\footnotesize{A country enters Eq.~(1) only if at least one year has the three-year lead of the outcome and all controls. Countries in the sample / in the regressions: primary 94/92; secondary 94/92; tertiary 94/91; other outcomes 155/148.}}
+\par\vspace{3pt}\noindent{\footnotesize{A country enters Eq.~(1) only if at least one year has the three-year lead of the outcome and all controls. Countries in the sample / in the regressions: primary 94/92; secondary 94/92; tertiary 94/91; other outcomes 155/148. Without the remittance control, Bahrain, Singapore and the United Arab Emirates re-enter (Table~S15).}}
 \end{table}
 
 \begin{table}[H]
@@ -346,4 +346,104 @@ Unemployment, male & 3,807 & $-0.025$ & $-0.031$ (0.020) & $-0.292$ & $-0.291^{*
 \end{tabular}
 \end{adjustbox}
 \par\vspace{3pt}\noindent{\footnotesize{FE: two-way fixed-effects estimate of Eq.~(1) (baseline). SPJ: half-panel jackknife of Dhaene and Jochmans (2015, \emph{Review of Economic Studies} 82: 991--1030), $2\hat\beta - (\hat\beta_{1}+\hat\beta_{2})/2$, where $\hat\beta_{1}$ and $\hat\beta_{2}$ are estimated on forecast origins 1991--2005 and 2006--2021. Standard errors in parentheses from 199 country (pairs) bootstrap replications of the whole procedure. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Out-of-time forecasts: added value of the GDP features (selected model with versus without GDP features)}\label{tab:S14}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lclccccc}
+\toprule
+Indicator & $h$ & Selected & With GDP & Without GDP & DM & $p$ & $p_{BH}$ \\
+\midrule
+\multicolumn{8}{l}{\emph{Test sample: all test years}} \\
+Primary enrolment & 1 & Ridge & 2.567 & 2.567 & $-0.00$ & 0.998 & 0.998 \\
+Primary enrolment & 3 & Ridge & 5.122 & 5.106 & $-0.83$ & 0.407 & 0.726 \\
+Primary enrolment & 5 & MLP & 7.505 & 7.191 & $-1.65$ & 0.098 & 0.223 \\
+Secondary enrolment & 1 & RF & 3.681 & 3.671 & $-0.63$ & 0.531 & 0.736 \\
+Secondary enrolment & 3 & MLP & 5.764 & 5.671 & $-0.49$ & 0.622 & 0.799 \\
+Secondary enrolment & 5 & RF & 8.217 & 8.608 & $3.13$ & 0.002 & 0.011 \\
+Tertiary enrolment & 1 & Ridge & 3.909 & 3.912 & $0.32$ & 0.752 & 0.903 \\
+Tertiary enrolment & 3 & Ridge & 6.878 & 6.829 & $-2.25$ & 0.024 & 0.073 \\
+Tertiary enrolment & 5 & GB & 11.637 & 11.658 & $0.05$ & 0.958 & 0.998 \\
+Life expectancy & 1 & MLP & 1.720 & 1.734 & $1.13$ & 0.257 & 0.514 \\
+Life expectancy & 3 & RF & 2.031 & 2.022 & $-0.77$ & 0.444 & 0.726 \\
+Life expectancy & 5 & MLP & 2.164 & 2.300 & $3.41$ & 0.001 & 0.011 \\
+LFP, female & 1 & RF & 1.419 & 1.433 & $2.27$ & 0.024 & 0.073 \\
+LFP, female & 3 & GB & 2.638 & 2.678 & $1.65$ & 0.099 & 0.223 \\
+LFP, female & 5 & RF & 3.292 & 3.355 & $2.36$ & 0.018 & 0.073 \\
+Unemployment, total & 1 & Ridge & 1.019 & 1.017 & $-0.65$ & 0.516 & 0.736 \\
+Unemployment, total & 3 & Ridge & 2.009 & 2.000 & $-3.23$ & 0.001 & 0.011 \\
+Unemployment, total & 5 & GB & 2.705 & 2.700 & $-0.07$ & 0.945 & 0.998 \\
+\multicolumn{8}{l}{\emph{Test sample: excl. target years 2020-2021}} \\
+Primary enrolment & 1 & Ridge & 2.439 & 2.442 & $0.20$ & 0.839 & 0.935 \\
+Primary enrolment & 3 & Ridge & 5.327 & 5.325 & $-0.11$ & 0.909 & 0.935 \\
+Primary enrolment & 5 & MLP & 7.718 & 7.537 & $-0.94$ & 0.346 & 0.566 \\
+Secondary enrolment & 1 & RF & 3.695 & 3.714 & $1.37$ & 0.169 & 0.338 \\
+Secondary enrolment & 3 & MLP & 5.761 & 5.636 & $-0.51$ & 0.609 & 0.843 \\
+Secondary enrolment & 5 & RF & 7.907 & 8.274 & $2.83$ & 0.005 & 0.021 \\
+Tertiary enrolment & 1 & Ridge & 4.081 & 4.088 & $0.70$ & 0.484 & 0.726 \\
+Tertiary enrolment & 3 & Ridge & 7.485 & 7.473 & $-0.42$ & 0.671 & 0.863 \\
+Tertiary enrolment & 5 & GB & 11.556 & 11.590 & $0.08$ & 0.935 & 0.935 \\
+Life expectancy & 1 & MLP & 1.722 & 1.743 & $2.39$ & 0.017 & 0.061 \\
+Life expectancy & 3 & RF & 1.955 & 1.933 & $-1.45$ & 0.147 & 0.331 \\
+Life expectancy & 5 & MLP & 1.951 & 2.038 & $3.00$ & 0.003 & 0.016 \\
+LFP, female & 1 & RF & 1.124 & 1.141 & $3.29$ & 0.001 & 0.009 \\
+LFP, female & 3 & GB & 2.557 & 2.588 & $1.13$ & 0.259 & 0.467 \\
+LFP, female & 5 & RF & 3.321 & 3.387 & $2.22$ & 0.027 & 0.080 \\
+Unemployment, total & 1 & Ridge & 0.744 & 0.752 & $2.14$ & 0.033 & 0.084 \\
+Unemployment, total & 3 & Ridge & 1.970 & 1.957 & $-3.33$ & 0.001 & 0.009 \\
+Unemployment, total & 5 & GB & 2.587 & 2.576 & $-0.18$ & 0.861 & 0.935 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\vspace{3pt}\noindent{\footnotesize{With GDP / Without GDP: test RMSE of the model selected on the validation set, estimated with and without the GDP features (current growth, two lags, three-year average growth and log GDP per capita); the RMSE with GDP is the column Model in Table~S10. DM: Diebold--Mariano statistic on squared errors with country-clustered standard errors; a positive value means that the GDP features make the forecast more accurate. $p$: raw two-sided $p$-value; $p_{BH}$: Benjamini--Hochberg-adjusted $p$-value, adjusted within each test sample. These tests give the counts in the rows on GDP features in Table 8.}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Eq.~(1) without the remittance control}\label{tab:S15}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llrrcccc}
+\toprule
+Indicator & Specification & Countries & High-income & Low & High & High $-$ Low & Stronger in \\
+\midrule
+Primary enrolment & Baseline & 92 & 21 & $0.157$ & $0.121^{*}$ & $-0.036$ & n.s. \\
+Primary enrolment & No remittances & 93 & 21 & $0.167$ & $0.216^{**}$ & $0.049$ & n.s. \\
+Primary enrolment & No remittances, baseline countries & 92 & 21 & $0.167$ & $0.218^{**}$ & $0.051$ & n.s. \\
+Secondary enrolment & Baseline & 92 & 21 & $0.210^{***}$ & $0.220$ & $0.009$ & n.s. \\
+Secondary enrolment & No remittances & 93 & 21 & $0.204^{***}$ & $0.190$ & $-0.014$ & n.s. \\
+Secondary enrolment & No remittances, baseline countries & 92 & 21 & $0.203^{***}$ & $0.189$ & $-0.015$ & n.s. \\
+Tertiary enrolment & Baseline & 91 & 21 & $0.077$ & $-0.150$ & $-0.226^{*}$ & n.s. \\
+Tertiary enrolment & No remittances & 93 & 21 & $0.073$ & $-0.124$ & $-0.197$ & n.s. \\
+Tertiary enrolment & No remittances, baseline countries & 91 & 21 & $0.077$ & $-0.122$ & $-0.200$ & n.s. \\
+Life expectancy & Baseline & 148 & 27 & $0.000$ & $0.004$ & $0.004$ & n.s. \\
+Life expectancy & No remittances & 151 & 29 & $0.003$ & $0.004$ & $0.001$ & n.s. \\
+Life expectancy & No remittances, baseline countries & 148 & 27 & $0.003$ & $0.004$ & $0.001$ & n.s. \\
+LFP, female & Baseline & 148 & 27 & $0.009$ & $0.085^{***}$ & $0.076^{***}$ & richer \\
+LFP, female & No remittances & 151 & 29 & $-0.005$ & $0.062^{***}$ & $0.067^{**}$ & richer \\
+LFP, female & No remittances, baseline countries & 148 & 27 & $-0.004$ & $0.060^{***}$ & $0.064^{*}$ & richer \\
+LFP, male & Baseline & 148 & 27 & $-0.005$ & $0.131^{***}$ & $0.136^{***}$ & richer \\
+LFP, male & No remittances & 151 & 29 & $-0.020$ & $0.095^{***}$ & $0.115^{***}$ & richer \\
+LFP, male & No remittances, baseline countries & 148 & 27 & $-0.020$ & $0.100^{***}$ & $0.119^{***}$ & richer \\
+LFP, total & Baseline & 148 & 27 & $0.004$ & $0.113^{***}$ & $0.108^{***}$ & richer \\
+LFP, total & No remittances & 151 & 29 & $-0.011$ & $0.087^{***}$ & $0.098^{***}$ & richer \\
+LFP, total & No remittances, baseline countries & 148 & 27 & $-0.010$ & $0.089^{***}$ & $0.099^{***}$ & richer \\
+Unemployment, total & Baseline & 148 & 27 & $-0.024^{*}$ & $-0.289^{***}$ & $-0.265^{***}$ & richer \\
+Unemployment, total & No remittances & 151 & 29 & $-0.020$ & $-0.186^{***}$ & $-0.166^{***}$ & richer \\
+Unemployment, total & No remittances, baseline countries & 148 & 27 & $-0.020$ & $-0.197^{***}$ & $-0.177^{***}$ & richer \\
+Unemployment, female & Baseline & 148 & 27 & $-0.031^{**}$ & $-0.280^{***}$ & $-0.249^{***}$ & richer \\
+Unemployment, female & No remittances & 151 & 29 & $-0.029$ & $-0.179^{***}$ & $-0.150^{***}$ & richer \\
+Unemployment, female & No remittances, baseline countries & 148 & 27 & $-0.029$ & $-0.192^{***}$ & $-0.163^{***}$ & richer \\
+Unemployment, male & Baseline & 148 & 27 & $-0.025^{*}$ & $-0.292^{***}$ & $-0.267^{***}$ & richer \\
+Unemployment, male & No remittances & 151 & 29 & $-0.023$ & $-0.189^{***}$ & $-0.166^{***}$ & richer \\
+Unemployment, male & No remittances, baseline countries & 148 & 27 & $-0.023^{*}$ & $-0.200^{***}$ & $-0.177^{***}$ & richer \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\vspace{3pt}\noindent{\footnotesize{No remittances: Eq.~(1) without the remittance control, so that Bahrain, Singapore and the United Arab Emirates, which lack only remittance data, enter the regression; the other countries in Table~S11 still lack inflation data. No remittances, baseline countries: the same model on the countries of the baseline regression, which separates the effect of the omitted control from that of the additional countries. Low, High: growth coefficients of the low- and high-income groups; Stronger in: linear income-trend contrast, $p<0.05$. Standard errors clustered by country. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}}
 \end{table}
