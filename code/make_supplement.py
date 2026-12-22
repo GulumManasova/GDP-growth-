@@ -59,7 +59,7 @@ out.append(table("Cross-country income gradients within each 2000 income group: 
 
 # S2 baseline Eq. (1) with SEs (C14)
 out.append(coef_table(V["R1_table4_full"], "Baseline Eq.~(1) with standard errors: association of +1 p.p.\\ GDP growth with the change over the next three years", "tab:S2",
-                      "Same model as Table~4 of the main text. " + STAR))
+                      "Identical to Table~4 of the main text; reproduced here for convenience, for comparison with the alternative specifications in Tables~S3, S4, S7 and S8. " + STAR))
 
 # S3 fully interacted / separate by group (C8)
 t = V["R2_separate_by_group"]
@@ -157,12 +157,22 @@ S15 = table("Eq.~(1) without the remittance control", "tab:S15", "llrrcccc",
             "No remittances, baseline countries: the same model on the countries of the baseline regression, which separates the effect of the omitted control from that of the additional countries. "
             "Low, High: growth coefficients of the low- and high-income groups; Stronger in: linear income-trend contrast, $p<0.05$. Standard errors clustered by country. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.")
 
-# S11 dropped countries (C4)
-d = V["R9_dropped_countries"]
-lines = [f"{r['Model']} & {r['Country']} & {r['Income group']} & {r['Variables never observed'].replace('remit', 'remittances').replace('infl_slog', 'inflation')} \\\\" for _, r in d.iterrows()]
+# S11 dropped countries (C4; R4: every education regression checked separately)
+att = pd.read_excel("output/sample_attrition.xlsx", sheet_name="dropped")
+sz = pd.read_excel("output/sample_attrition.xlsx", sheet_name="sizes")
+edu = att[att["Model"] != "other outcomes"]
+lines = []
+for c, g in edu.groupby("Country", sort=False):
+    models = "education (all three)" if len(g) == 3 else ", ".join(g["Model"])
+    reason = g["Reason"].iloc[0].replace("infl_slog", "inflation").replace("remit", "remittances")
+    lines.append(f"{models} & {c} & {g['Income group'].iloc[0]} & {reason} \\\\")
+for _, r in att[att["Model"] == "other outcomes"].iterrows():
+    lines.append(f"other outcomes & {r['Country']} & {r['Income group']} & {r['Reason'].replace('infl_slog', 'inflation').replace('remit', 'remittances')} \\\\")
 out.append(table("Countries in the dataset but not in the regression samples of Eq.~(1)", "tab:S11", "llll",
-                 "Model & Country & 2000 group & Control never observed \\\\", lines,
-                 "A country enters Eq.~(1) only if at least one year has the three-year lead of the outcome and all controls. Countries in the sample / in the regressions: " + "; ".join(f"{r['Model']} {r['Countries in dataset']}/{r['Countries in regression']}" for _, r in V["R9_sample_sizes"].iterrows()) + ". Without the remittance control, Bahrain, Singapore and the United Arab Emirates re-enter (Table~S15)."))
+                 "Model & Country & 2000 group & Reason \\\\", lines,
+                 "A country enters Eq.~(1) only if at least one year has the three-year lead of the outcome and all controls. Countries in the sample / in the regressions: "
+                 + "; ".join(f"{r['Model']} {r['Countries in dataset']}/{r['Countries in regression']}" for _, r in sz.iterrows())
+                 + ". Chad has remittance data for only three years, none of which coincides with a three-year lead of tertiary enrolment. Without the remittance control, Bahrain, Singapore and the United Arab Emirates re-enter (Table~S15)."))
 
 t = V["R12_edu_sample_full"]
 lines = []

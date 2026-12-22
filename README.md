@@ -19,6 +19,7 @@ code/      gdp_social_analysis.py   main analysis: Tables 1-4, 8, Figures 1-3
            gradient_summary.py      income-gradient summary across specifications (Tables 6-7)
            nickell_check.py         half-panel jackknife check of the Nickell bias (Table S13)
            no_remit_check.py        Eq. (1) without the remittance control (Table S15)
+           sample_attrition.py      countries outside each regression sample (Table S11)
            make_supplement.py       builds paper/supplement_tables.tex (Tables S1-S15)
 output/    results.xlsx, revision_results.xlsx, gradient_summary.xlsx, nickell_check.xlsx, no_remit_check.xlsx, fig1-fig3 (.png, .jpg)
 paper/     economies_manuscript.tex/.pdf (MDPI template), supplementary_materials.tex/.pdf, figures/
@@ -37,6 +38,7 @@ python code/robustness_revision.py      # ~10 min (bootstrap replications)
 python code/gradient_summary.py         # ~1 min
 python code/nickell_check.py            # ~10 min (199 bootstrap replications)
 python code/no_remit_check.py           # <1 min
+python code/sample_attrition.py         # <1 min
 python code/make_supplement.py          # writes paper/supplement_tables.tex
 ```
 
